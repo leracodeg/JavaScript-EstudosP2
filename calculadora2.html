@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <title>Calculadora Melhorada</title>
+
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/css/bootstrap.min.css">
+
+  <style>
+    body 
+    #operacao {
+  color: #f8f8f8;
+  font-size: 14px;
+  text-align: right;
+ }
+
+    .calculadora {
+    margin-top: 40px;
+    border: none;
+    padding: 20px;
+    background: linear-gradient(135deg, #49025f, #8e2de2);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(153, 0, 77, 0.4);
+    }
+
+
+    .calculadora:hover {
+      transform: scale(1.02);
+    }
+
+    .btn {
+  width: 60px;
+  height: 50px;
+  margin: 5px;
+  border: none;
+  color: rgb(241, 237, 0);
+  background: linear-gradient(135deg, #6a11cb, #041755);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: 0.2s;
+    }
+
+    .btn:active {
+  transform: scale(0.95);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+    .clear, .zero {
+      width: 130px;
+    }
+
+    .enter {
+      height: 110px;
+    }
+
+    .resultado {
+  background-color: rgba(255,255,255,0.9);
+  border-radius: 10px;
+  font-size: 24px;
+}
+
+    #historico {
+      color: white;
+      margin-top: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+    
+<div class="container">
+  <div class="row">
+    <div class="col d-flex justify-content-center">
+
+  <!DOCTYPE html>
+
+<html>
+<head>
+  <title>Calculadora Final</title>
+
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background: #D9D9D9;
+    }
+
+    .calculadora {
+      margin-top: 40px;
+      border: solid 1px #000;
+      padding: 20px;
+      background-color: #2E2E2E;
+      border-radius: 10px;
+      box-shadow: 1px 1px 10px #000;
+    }
+
+    .btn {
+      width: 60px;
+      height: 50px;
+      margin: 5px;
+      box-shadow: 1px 1px 3px #000;
+    }
+
+    .clear, .zero {
+      width: 130px;
+    }
+
+    .enter {
+      height: 110px;
+    }
+
+    .resultado {
+      text-align: right;
+      font-size: 22px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+   #operacao {
+  color: #e0e0ff;
+  font-size: 14px;
+  text-align: right;
+}
+
+    #historico {
+      color: white;
+      margin-top: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <div class="row">
+    <div class="col d-flex justify-content-center">
+
+  <div class="calculadora">
+
+    <div id="operacao"></div>
+    <input type="text" id="resultado" class="form-control resultado" disabled />
+
+    <div class="row">
+      <button onclick="limpar()" class="btn btn-danger clear">C</button>
+      <button onclick="apagar()" class="btn btn-warning">←</button>
+      <button onclick="adicionar('/')" class="btn btn-dark">/</button>
+      <button onclick="adicionar('*')" class="btn btn-dark">x</button>
+    </div>
+
+    <div class="row">
+      <button onclick="adicionar('7')" class="btn btn-dark">7</button>
+      <button onclick="adicionar('8')" class="btn btn-dark">8</button>
+      <button onclick="adicionar('9')" class="btn btn-dark">9</button>
+      <button onclick="adicionar('-')" class="btn btn-dark">-</button>
+    </div>
+
+    <div class="row">
+      <button onclick="adicionar('4')" class="btn btn-dark">4</button>
+      <button onclick="adicionar('5')" class="btn btn-dark">5</button>
+      <button onclick="adicionar('6')" class="btn btn-dark">6</button>
+      <button onclick="adicionar('+')" class="btn btn-dark">+</button>
+    </div>
+
+    <div class="row">
+      <button onclick="adicionar('1')" class="btn btn-dark">1</button>
+      <button onclick="adicionar('2')" class="btn btn-dark">2</button>
+      <button onclick="adicionar('3')" class="btn btn-dark">3</button>
+      <button onclick="calcular()" class="btn btn-success enter">=</button>
+    </div>
+
+    <div class="row" style="margin-top: -60px">
+      <button onclick="adicionar('0')" class="btn btn-dark zero">0</button>
+      <button onclick="adicionar('.')" class="btn btn-dark">.</button>
+    </div>
+
+    <div id="historico"></div>
+
+  </div>
+</div>
+
+  </div>
+</div>
+
+<script>
+
+function pegarValor() {
+  return document.getElementById('resultado')
+}
+
+function atualizarOperacao() {
+  document.getElementById('operacao').innerText = pegarValor().value
+}
+
+function ultimoCaractere() {
+  return pegarValor().value.slice(-1)
+}
+
+function ehOperador(c) {
+  return ['+', '-', '*', '/', '.'].includes(c)
+}
+
+function adicionar(valor) {
+  let campo = pegarValor()
+  let ultimo = ultimoCaractere()
+
+  if(ehOperador(valor) && ehOperador(ultimo)) return
+
+  campo.value += valor
+
+  atualizarOperacao()
+
+  console.log(campo.value)
+}
+
+function limpar() {
+  pegarValor().value = ''
+  atualizarOperacao()
+}
+
+function apagar() {
+  let campo = pegarValor()
+  campo.value = campo.value.slice(0, -1)
+
+  atualizarOperacao()
+
+  console.log(campo.value)
+}
+
+function calcular() {
+  let campo = pegarValor()
+  let expressao = campo.value
+
+  try {
+    let resultado = eval(expressao)
+
+    adicionarHistorico(expressao, resultado)
+
+    campo.value = resultado
+    atualizarOperacao()
+
+    // 👇 HISTÓRICO NO CONSOLE
+    console.log(expressao + ' = ' + resultado)
+
+  } catch {
+    campo.value = 'Erro'
+  }
+}
+
+function adicionarHistorico(conta, resultado) {
+  let novoItem = `${conta} = ${resultado}`
+
+  let lista = JSON.parse(localStorage.getItem('historico')) || []
+
+  lista.unshift(novoItem)
+
+  localStorage.setItem('historico', JSON.stringify(lista))
+
+  renderizarHistorico()
+}
+
+function renderizarHistorico() {
+  let historico = document.getElementById('historico')
+
+  let lista = JSON.parse(localStorage.getItem('historico')) || []
+
+  historico.innerHTML = ''
+
+  lista.forEach(item => {
+    historico.innerHTML += `<div>${item}</div>`
+  })
+}
+
+// teclado
+document.addEventListener('keydown', function(e) {
+
+  if(!isNaN(e.key)) adicionar(e.key)
+
+  if(['+', '-', '*', '/', '.'].includes(e.key)) adicionar(e.key)
+
+  if(e.key === 'Enter') calcular()
+
+  if(e.key === 'Backspace') apagar()
+
+})
+
+renderizarHistorico()
+</script>
+
+</body>
+</html>

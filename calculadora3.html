@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+  <title>Calculadora Melhorada</title>
+
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/css/bootstrap.min.css">
+
+  <style>
+    body 
+    #operacao {
+  color: #f8f8f8;
+  font-size: 14px;
+  text-align: right;
+ }
+
+    .calculadora {
+    margin-top: 40px;
+    border: none;
+    padding: 20px;
+    background: linear-gradient(135deg, #49025f, #8e2de2);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(153, 0, 77, 0.4);
+    }
+
+
+    .calculadora:hover {
+      transform: scale(1.02);
+    }
+
+    .btn {
+  width: 60px;
+  height: 50px;
+  margin: 5px;
+  border: none;
+  color: rgb(241, 237, 0);
+  background: linear-gradient(135deg, #6a11cb, #041755);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: 0.2s;
+    }
+
+    .btn:active {
+  transform: scale(0.95);
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+    .clear, .zero {
+      width: 130px;
+    }
+
+    .enter {
+      height: 110px;
+    }
+
+    .resultado {
+  background-color: rgba(255,255,255,0.9);
+  border-radius: 10px;
+  font-size: 24px;
+}
+
+    #historico {
+      color: white;
+      margin-top: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+  </style>
+
+</head>
+
+<body>
+<!DOCTYPE html>
+
+<html>
+<head>
+  <title>Calculadora Científica Real</title>
+
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-beta.2/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(120deg, #9932CC, #4facfe);
+    }
+
+    .calculadora {
+      margin-top: 40px;
+      padding: 20px;
+      background-color: #1e1e2f;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .btn {
+      width: 65px;
+      height: 50px;
+      margin: 4px;
+      color: white;
+      border: none;
+      background: linear-gradient(135deg, #9932CC, #6a11cb);
+    }
+
+    .btn-func {
+      background: #2c2c54;
+    }
+
+    .btn-eq {
+      background: linear-gradient(135deg, #ff00cc, #9932CC);
+    }
+
+    .resultado {
+      text-align: right;
+      font-size: 26px;
+      margin-bottom: 5px;
+      background: #fff;
+      border-radius: 8px;
+    }
+
+    #operacao {
+      color: #ccc;
+      text-align: right;
+      font-size: 14px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <div class="row">
+    <div class="col d-flex justify-content-center">
+
+```
+  <div class="calculadora">
+
+    <div id="operacao"></div>
+    <input type="text" id="resultado" class="form-control resultado" disabled />
+
+    <!-- FUNÇÕES -->
+    <div class="row">
+      <button onclick="inserir('sin(')" class="btn btn-func">sin</button>
+      <button onclick="inserir('cos(')" class="btn btn-func">cos</button>
+      <button onclick="inserir('tan(')" class="btn btn-func">tan</button>
+      <button onclick="inserir('log(')" class="btn btn-func">log</button>
+    </div>
+
+    <div class="row">
+      <button onclick="inserir('√(')" class="btn btn-func">√</button>
+      <button onclick="inserir('^')" class="btn btn-func">xʸ</button>
+      <button onclick="inserir('(')" class="btn btn-func">(</button>
+      <button onclick="inserir(')')" class="btn btn-func">)</button>
+    </div>
+
+    <div class="row">
+      <button onclick="inserir('π')" class="btn btn-func">π</button>
+      <button onclick="limpar()" class="btn btn-danger">C</button>
+      <button onclick="apagar()" class="btn btn-warning">←</button>
+      <button onclick="inserir('/')" class="btn">/</button>
+    </div>
+
+    <!-- NÚMEROS -->
+    <div class="row">
+      <button onclick="inserir('7')" class="btn">7</button>
+      <button onclick="inserir('8')" class="btn">8</button>
+      <button onclick="inserir('9')" class="btn">9</button>
+      <button onclick="inserir('*')" class="btn">×</button>
+    </div>
+
+    <div class="row">
+      <button onclick="inserir('4')" class="btn">4</button>
+      <button onclick="inserir('5')" class="btn">5</button>
+      <button onclick="inserir('6')" class="btn">6</button>
+      <button onclick="inserir('-')" class="btn">-</button>
+    </div>
+
+    <div class="row">
+      <button onclick="inserir('1')" class="btn">1</button>
+      <button onclick="inserir('2')" class="btn">2</button>
+      <button onclick="inserir('3')" class="btn">3</button>
+      <button onclick="inserir('+')" class="btn">+</button>
+    </div>
+
+    <div class="row">
+      <button onclick="inserir('0')" class="btn">0</button>
+      <button onclick="inserir('.')" class="btn">.</button>
+      <button onclick="calcular()" class="btn btn-eq">=</button>
+    </div>
+
+  </div>
+</div>
+```
+
+  </div>
+</div>
+
+<script>
+
+function pegarValor() {
+  return document.getElementById('resultado')
+}
+
+function atualizar() {
+  document.getElementById('operacao').innerText = pegarValor().value
+}
+
+function inserir(valor) {
+  let campo = pegarValor()
+  campo.value += valor
+  atualizar()
+}
+
+function limpar() {
+  pegarValor().value = ''
+  atualizar()
+}
+
+function apagar() {
+  let campo = pegarValor()
+  campo.value = campo.value.slice(0, -1)
+  atualizar()
+}
+
+function calcular() {
+  let campo = pegarValor()
+  let exp = campo.value
+
+  try {
+    // conversões
+    exp = exp.replace(/π/g, "Math.PI")
+    exp = exp.replace(/√\(/g, "Math.sqrt(")
+    exp = exp.replace(/\^/g, "**")
+
+    // trig em graus
+    exp = exp.replace(/sin\((.*?)\)/g, "Math.sin(($1)*Math.PI/180)")
+    exp = exp.replace(/cos\((.*?)\)/g, "Math.cos(($1)*Math.PI/180)")
+    exp = exp.replace(/tan\((.*?)\)/g, "Math.tan(($1)*Math.PI/180)")
+    exp = exp.replace(/log\((.*?)\)/g, "Math.log10($1)")
+
+    let resultado = eval(exp)
+
+    campo.value = resultado
+    atualizar()
+
+    console.log(exp + " = " + resultado)
+
+  } catch {
+    campo.value = "Erro"
+  }
+}
+
+</script>
+
+</body>
+</html>
+
+    
+</script>
+
+</body>
+</html>

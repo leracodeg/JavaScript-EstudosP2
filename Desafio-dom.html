@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Evento de Input</title>
+</head>
+<body>
+
+  <input type="text" id="campoTexto" placeholder="Digite algo...">
+
+  <script>
+    const input = document.getElementById("campoTexto");
+
+    // Quando ganha foco
+    input.addEventListener("focus", function() {
+      input.style.backgroundColor = "yellow";
+    });
+
+    // Quando perde foco
+    input.addEventListener("blur", function() {
+      const valor = input.value;
+
+      if (valor.length < 3) {
+        input.style.backgroundColor = "red";
+      } else {
+        input.style.backgroundColor = "green";
+      }
+    });
+  </script>
+
+</body>
+</html>
